@@ -17,25 +17,46 @@
     --error: #B3452F;
   }
   * { box-sizing: border-box; }
-  body {
+  html, body {
     margin: 0;
+    padding: 0;
+    width: 100%;
+  }
+  body {
     font-family: 'Vazirmatn', sans-serif;
     background: var(--bg);
     color: var(--ink);
     min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 32px 16px;
+    padding: 0 0 32px;
+  }
+  .site-header {
+    width: 100%;
+    text-align: center;
+    padding: 22px 16px 18px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+  .site-header h2 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--accent);
   }
   .card {
-    width: 100%;
+    width: calc(100% - 32px);
     max-width: 560px;
     background: var(--panel);
     border: 1px solid var(--line);
     border-radius: 18px;
-    padding: 40px 36px;
+    padding: 28px 20px;
     box-shadow: 0 1px 2px rgba(31,42,36,0.04);
+  }
+  @media (min-width: 480px) {
+    .card { padding: 40px 36px; }
   }
   .eyebrow {
     font-size: 13px;
@@ -116,6 +137,10 @@
 </style>
 </head>
 <body>
+  <div class="site-header">
+    <h2>طرح سایت سعید پری</h2>
+  </div>
+
   <div class="card" id="mainCard">
     <div id="formView">
       <div class="eyebrow">ثبت اطلاعات</div>
@@ -184,8 +209,8 @@
 <script>
   // ⚠️ این دو مقدار رو با اطلاعات ربات خودت پر کن
   // چون این صفحه استاتیکه (روی GitHub Pages)، این توکن برای هر کسی که کد صفحه رو ببینه قابل مشاهده‌ست
-  var TELEGRAM_BOT_TOKEN = "8830203846:AAHA2qgXoUWYj9eY7r6e3wHp3eukc_OFujg";
-  var TELEGRAM_CHAT_ID = "414520110";
+  var TELEGRAM_BOT_TOKEN = "TOKEN_رباتت_رو_اینجا_بذار";
+  var TELEGRAM_CHAT_ID = "CHAT_ID_خودت_رو_اینجا_بذار";
 
   var form = document.getElementById('dataForm');
   var btn = document.getElementById('submitBtn');
