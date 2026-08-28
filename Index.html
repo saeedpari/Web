@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>فرم ثبت اطلاعات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F6F4EF;
+    --panel: #FFFFFF;
+    --ink: #1F2A24;
+    --ink-soft: #5B6760;
+    --line: #DDD8CC;
+    --accent: #2F5D50;
+    --error: #B3452F;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 40px 36px;
+    box-shadow: 0 1px 2px rgba(31,42,36,0.04);
+  }
+  .eyebrow {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    line-height: 1.4;
+  }
+  .sub {
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    margin: 0 0 32px;
+    line-height: 1.7;
+  }
+  label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .field { margin-bottom: 18px; }
+  .row { display: flex; gap: 12px; }
+  .row .field { flex: 1; }
+  input, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--ink);
+    background: #FCFBF8;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 84px; }
+  .hp { position: absolute; left: -9999px; opacity: 0; }
+  button {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  button:disabled { opacity: 0.6; cursor: not-allowed; }
+  .note {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.7;
+  }
+  .status {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    display: none;
+  }
+  .status.error { display: block; background: #FBEAE5; color: var(--error); }
+  #successBox { display: none; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="card" id="mainCard">
+    <div id="formView">
+      <div class="eyebrow">ثبت اطلاعات</div>
+      <h1>فرم ثبت مشخصات</h1>
+      <p class="sub">لطفاً اطلاعات زیر را با دقت تکمیل کنید.</p>
+
+      <form id="dataForm">
+        <div class="field">
+          <label for="fullName">نام و نام‌خانوادگی</label>
+          <input type="text" id="fullName" name="fullName" required />
+        </div>
+
+        <div class="field">
+          <label for="phone">شماره تماس</label>
+          <input type="tel" id="phone" name="phone" required />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="province">استان</label>
+            <input type="text" id="province" name="province" required />
+          </div>
+          <div class="field">
+            <label for="city">شهر</label>
+            <input type="text" id="city" name="city" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address">آدرس کامل</label>
+          <textarea id="address" name="address" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="postalCode">کد پستی</label>
+          <input type="text" id="postalCode" name="postalCode" />
+        </div>
+
+        <div class="field">
+          <label for="notes">توضیحات (اختیاری)</label>
+          <textarea id="notes" name="notes"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="attachment">پیوست فایل (اختیاری)</label>
+          <input type="file" id="attachment" name="attachment" />
+        </div>
+
+        <div class="field hp">
+          <label for="website">وب‌سایت</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button type="submit" id="submitBtn">ارسال اطلاعات</button>
+        <div class="status error" id="statusBox"></div>
+        <p class="note">با ارسال این فرم، اطلاعات شما صرفاً برای پیگیری درخواست استفاده می‌شود.</p>
+      </form>
+    </div>
+
+    <div id="successBox">
+      <h1>اطلاعات ثبت شد</h1>
+      <p class="sub">با تشکر، اطلاعات شما با موفقیت دریافت شد.</p>
+    </div>
+  </div>
+
+<script>
+  // ⚠️ این دو مقدار رو با اطلاعات ربات خودت پر کن
+  // چون این صفحه استاتیکه (روی GitHub Pages)، این توکن برای هر کسی که کد صفحه رو ببینه قابل مشاهده‌ست
+  var TELEGRAM_BOT_TOKEN = "8830203846:AAHA2qgXoUWYj9eY7r6e3wHp3eukc_OFujg";
+  var TELEGRAM_CHAT_ID = "414520110";
+
+  var form = document.getElementById('dataForm');
+  var btn = document.getElementById('submitBtn');
+  var statusBox = document.getElementById('statusBox');
+  var formView = document.getElementById('formView');
+  var successBox = document.getElementById('successBox');
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  function buildMessage(data) {
+    var now = new Date();
+    var dateStr = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) +
+      ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes());
+
+    return [
+      'ثبت اطلاعات جدید',
+      '',
+      'نام و نام‌خانوادگی: ' + (data.fullName || '-'),
+      'شماره تماس: ' + (data.phone || '-'),
+      'استان: ' + (data.province || '-'),
+      'شهر: ' + (data.city || '-'),
+      'آدرس: ' + (data.address || '-'),
+      'کد پستی: ' + (data.postalCode || '-'),
+      'توضیحات: ' + (data.notes || '-'),
+      '',
+      'تاریخ: ' + dateStr
+    ].join('\n');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    // فیلد ضد اسپم: اگه پر شده باشه (یعنی رباته)، کاری نمی‌کنیم
+    if (form.website.value) {
+      return;
+    }
+
+    statusBox.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'در حال ارسال...';
+
+    var data = {
+      fullName: form.fullName.value,
+      phone: form.phone.value,
+      province: form.province.value,
+      city: form.city.value,
+      address: form.address.value,
+      postalCode: form.postalCode.value,
+      notes: form.notes.value
+    };
+
+    var message = buildMessage(data);
+    var file = form.attachment.files[0];
+
+    var sendPromise;
+
+    if (file) {
+      var tgFormData = new FormData();
+      tgFormData.append('chat_id', TELEGRAM_CHAT_ID);
+      tgFormData.append('caption', message.substring(0, 1024));
+      tgFormData.append('document', file, file.name);
+
+      sendPromise = fetch(
+        'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendDocument',
+        { method: 'POST', body: tgFormData }
+      );
+    } else {
+      sendPromise = fetch(
+        'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text: message })
+        }
+      );
+    }
+
+    sendPromise
+      .then(function (res) { return res.json(); })
+      .then(function (result) {
+        if (!result.ok) {
+          throw new Error(result.description || 'خطای نامشخص از تلگرام');
+        }
+        formView.style.display = 'none';
+        successBox.style.display = 'block';
+      })
+      .catch(function (err) {
+        statusBox.textContent = 'خطا: ' + err.message;
+        statusBox.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'ارسال اطلاعات';
+      });
+  });
+</script>
+</body>
+</html>
